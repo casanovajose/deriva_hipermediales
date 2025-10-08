@@ -8,4 +8,8 @@ Ir al lugar deseado en street view, abrir la consola y ejecutar el comando
 
 # optimizar imágenes para web (ffmpeg)
 
-for img in optimize/*.{png,jpg,jpeg}; do ffmpeg -i "$img" -vf "scale='min(1920,iw)':-2" -q:v 85 "img/$(basename "${img%.*}").webp"; done
+```
+for img in optimize/*.{png,jpg}; do
+  ffmpeg -i "$img" -vf "scale='min(1920,iw)':-2" -quality 85 "img/$(basename "${img%.*}").webp"
+done
+```

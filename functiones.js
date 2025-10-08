@@ -14,3 +14,11 @@ listaItems.forEach(item => {
         localStorage.setItem(containerId,  anotacion);
     });
 });
+
+// Minimal album loader
+if (document.querySelector('.album-grid')) {
+    ['origen','el-mar','invierno','carnaval','desconocido','fantasmagorico'].forEach(key => {
+        const caption = document.querySelector(`#${key} .anotaciones`);
+        if (caption) caption.textContent = localStorage.getItem(key) || '';
+    });
+}
